@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PGKM School</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3fff1;
+            color: #17251a;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #087f23;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #087f23;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(135deg, #dfffce, #8ae384);
+            padding: 70px 25px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #087f23;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #35543a;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087f23;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #055c19;
+            transform: translateY(-3px);
+        }
+
+        .hero img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 25px 40px;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .intro h2 span {
+            color: #087f23;
+        }
+
+        .intro p {
+            font-size: 19px;
+            color: #59645b;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            background: #087f23;
+            color: white;
+            padding: 50px 25px;
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 42px;
+        }
+
+        .stat p {
+            font-size: 17px;
+        }
+
+        /* CARDS */
+
+        .features {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 25px 80px;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #087f23;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #59645b;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #092b0d;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #c9d8cb;
+            margin: 5px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero img {
+                height: 400px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .hero {
+                padding: 45px 18px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero img {
+                height: 300px;
+            }
+
+            .intro h2 {
+                font-size: 30px;
+            }
+
+            .features {
+                padding: 40px 18px 60px;
+            }
+
+            .card img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav>
+            <div class="logo">PGKM School</div>
+
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#features">Why Choose Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <div class="hero-container">
+
+            <div>
+                <h1>
+                    An Ultra Modern
+                    <span>Gurukul</span>
+                    for Alpha Generation
+                </h1>
+
+                <p>
+                    On a mission to prepare your child for
+                    life and careers of Viksit Bharat in
+                    2047 and beyond.
+                </p>
+
+                <a href="#about" class="button">
+                    Discover PGKM
+                </a>
+            </div>
+
+            <div>
+                <img
+                    src="https://pgkmschool.org/assets/img/photos/home-banner-3.jpeg"
+                    alt="PGKM School student learning"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="intro" id="about">
+
+        <h2>
+            Growing Together,
+            <span>Learning Together</span>
+        </h2>
+
+        <p>
+            In just a span of 3 years, we have become
+            a family of 1,600+ students with more than
+            200+ teachers and staff members, and we
+            continue to grow our PGKM family.
+        </p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stats-container">
+
+            <div class="stat">
+                <h3>1,600+</h3>
+                <p>Students</p>
+            </div>
+
+            <div class="stat">
+                <h3>200+</h3>
+                <p>Teachers & Staff</p>
+            </div>
+
+            <div class="stat">
+                <h3>3+</h3>
+                <p>Years of Growth</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+
+        <!-- CARD 1 -->
+        <div class="card">
+
+            <img
+                src="https://pgkmschool.org/assets/img/home/Choice-Driven%20Hobbies.webp"
+                alt="Students participating in hobbies"
+            >
+
+            <div class="card-content">
+
+                <h3>Choice-Driven Hobbies</h3>
+
+                <p>
+                    Students explore hobbies that match
+                    their interests—not limited by
+                    conventional options.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+        <div class="card">
+
+            <img
+                src="https://pgkmschool.org/assets/img/home/Events%20&%20Celebrations.webp"
+                alt="School events and celebrations"
+            >
+
+            <div class="card-content">
+
+                <h3>Events & Celebrations</h3>
+
+                <p>
+                    Celebrating achievements, fostering
+                    social growth, and creating lasting
+                    school memories.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+        <div class="card">
+
+            <img
+                src="https://pgkmschool.org/assets/img/photos/usp/10.jpg"
+                alt="Custom crafted textbooks"
+            >
+
+            <div class="card-content">
+
+                <h3>Custom-Crafted Textbooks</h3>
+
+                <p>
+                    Tailor-made books aligned with
+                    NEP–NCF, redefining learning for
+                    the modern student.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 4 -->
+        <div class="card">
+
+            <img
+                src="https://pgkmschool.org/assets/img/home/Fun,%20Fitness%20&%20Focus.webp"
+                alt="Students participating in fitness"
+            >
+
+            <div class="card-content">
+
+                <h3>Fun, Fitness & Focus</h3>
+
+                <p>
+                    Building strength, stamina, and a
+                    lifelong love for fitness—because
+                    everyone deserves to feel strong.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 5 -->
+        <div class="card">
+
+            <img
+                src="https://pgkmschool.org/assets/img/photos/usp/4.jpg"
+                alt="Healthy food and nourishment"
+            >
+
+            <div class="card-content">
+
+                <h3>Wholesome & Healthy Nourishment</h3>
+
+                <p>
+                    Developing taste buds for nutritious
+                    Indian and global cuisines that fuel
+                    independent living.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <footer id="contact">
+
+        <h3>PGKM School</h3>
+
+        <p>
+            An Ultra Modern Gurukul for Alpha Generation
+        </p>
+
+        <p>
+            © 2026 PGKM School. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
